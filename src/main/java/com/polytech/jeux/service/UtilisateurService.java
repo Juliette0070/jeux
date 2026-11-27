@@ -15,11 +15,11 @@ public class UtilisateurService {
     @Autowired //baeldung
     private UtilisateurRepository utilisateurRepository;
 
-    public Utilisateur addUtilisateur(Utilisateur utilisateur) {
+    public Utilisateur save(Utilisateur utilisateur) {
         return utilisateurRepository.save(utilisateur);
     }
 
-    public Utilisateur findUtilisateurById(int id) throws NotFoundException {
+    public Utilisateur findById(int id) throws NotFoundException {
         Utilisateur utilisateur = utilisateurRepository.findById(id).orElse(null);
         if (utilisateur == null) {
             throw new NotFoundException();
@@ -27,15 +27,24 @@ public class UtilisateurService {
         return utilisateur;
     }
 
-    public List<Utilisateur> findAllUtilisateurs() {
+    public List<Utilisateur> findAll() {
         return utilisateurRepository.findAll();
     }
 
-    public void updateUtilisateur(Utilisateur utilisateur) {
-        utilisateurRepository.save(utilisateur);
+    public Utilisateur update(int id, Utilisateur utilisateur) {
+        Utilisateur util = utilisateurRepository.findById(id).orElse(null);
+        if  (util == null) {
+            throw new RuntimeException();
+        }
+        util.setNom(utilisateur.getNom());
+        util.setPrenom(utilisateur.getPrenom());
+        util.setMail(utilisateur.getMail());
+        util.setPassword(utilisateur.getPassword());
+        utilisateurRepository.save(util);
+        return util;
     }
 
-    public void deleteUtilisateur(Utilisateur utilisateur) {
-        utilisateurRepository.delete(utilisateur);
+    public void delete(int id) throws NotFoundException {
+        utilisateurRepository.delete(findById(id));
     }
 }
