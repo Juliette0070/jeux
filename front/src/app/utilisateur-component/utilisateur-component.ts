@@ -12,7 +12,3 @@ export class UtilisateurComponent {
   private utilisateurService = inject(UtilisateurService);
 }
 
-@Injectable({
-  providedIn: 'root'
-})
-export class ApiService { }
