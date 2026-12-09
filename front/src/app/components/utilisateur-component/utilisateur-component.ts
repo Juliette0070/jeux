@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { switchMap } from 'rxjs';
 import { UtilisateurService } from '../../services/utilisateur';
-import {ActivatedRoute} from '@angular/router';
-import {Utilisateur} from '../../models/utilisateur.model';
-import {Observable, Subscription} from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-utilisateur-component',
@@ -13,19 +13,12 @@ import {Observable, Subscription} from 'rxjs';
 })
 export class UtilisateurComponent {
   private utilisateurService = inject(UtilisateurService);
-
   private route = inject(ActivatedRoute);
-  id = 0;
 
-  utilisateur?: Utilisateur;
-
-  ngOnInit() {
-    this.route.params.subscribe((params) => {
-      this.id = Number(params['id']);
-      this.utilisateurService.getById(this.id).subscribe(value => {
-        console.log(value);
-        this.utilisateur = value;
-      });
-    });
-  }
+  utilisateur = toSignal(
+    this.route.params.pipe(
+      switchMap(params => this.utilisateurService.getById(Number(params['id'])))
+    ),
+    { initialValue: null }
+  );
 }

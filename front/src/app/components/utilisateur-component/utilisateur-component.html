@@ -1,9 +1,9 @@
 <h1>Utilisateur</h1>
-@if (utilisateur) {
-  <p>{{ id }} : {{ utilisateur.prenom }} {{ utilisateur.nom }}</p>
-  <p>{{ utilisateur.mail }}</p>
-  <p>{{ utilisateur.password }}</p>
-  <p>{{ utilisateur.username }}</p>
+@if (utilisateur(); as user) {
+  <p>{{ user.id }} : {{ user.prenom }} {{ user.nom }}</p>
+  <p>{{ user.mail }}</p>
+  <p>{{ user.password }}</p>
+  <p>{{ user.username }}</p>
 } @else {
   <p>Chargement...</p>
 }
