@@ -1,16 +1,18 @@
 import { Routes } from '@angular/router';
-import {UtilisateurComponent} from './utilisateur-component/utilisateur-component';
+import {UtilisateurComponent} from './components/utilisateur-component/utilisateur-component';
+import {HomeComponent} from './components/home-component/home-component';
+import {JeuxComponent} from './components/jeux-component/jeux-component';
 
 export const routes: Routes = [
-  { path: '/', component: UtilisateurComponent },
-  { path: '/utilisateurs', component: UtilisateurComponent },
-  { path: '/utilisateurs/creer', component: UtilisateurComponent },
-  { path: '/utilisateurs/:id/modifier', component: UtilisateurComponent },
-  { path: '/utilisateurs/:id/supprimer', component: UtilisateurComponent },
-  { path: '/utilisateurs/:id', component: UtilisateurComponent },
-  { path: '/jeux', component: UtilisateurComponent },
-  { path: '/jeux/creer', component: UtilisateurComponent },
-  { path: '/jeux/:id/modifier', component: UtilisateurComponent },
-  { path: '/jeux/:id/supprimer', component: UtilisateurComponent },
-  { path: '/jeux/:id', component: UtilisateurComponent }
+  { path: '', component: HomeComponent },
+  { path: 'utilisateurs', component: UtilisateurComponent },
+  { path: 'utilisateurs/creer', component: UtilisateurComponent },
+  { path: 'utilisateurs/:id/modifier', component: UtilisateurComponent },
+  { path: 'utilisateurs/:id/supprimer', component: UtilisateurComponent },
+  { path: 'utilisateurs/:id', component: UtilisateurComponent },
+  { path: 'jeux', component: JeuxComponent },
+  { path: 'jeux/creer', component: JeuxComponent },
+  { path: 'jeux/:id/modifier', component: JeuxComponent },
+  { path: 'jeux/:id/supprimer', component: JeuxComponent },
+  { path: 'jeux/:id', component: JeuxComponent }
 ];

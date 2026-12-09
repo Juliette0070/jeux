@@ -3,7 +3,6 @@ package com.polytech.jeux.controller;
 import com.polytech.jeux.entity.Utilisateur;
 import com.polytech.jeux.service.UtilisateurService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,7 +19,7 @@ public class UtilisateurController {
     }
 
     @GetMapping("/{id}")
-    public Utilisateur getUtilisateur(@PathVariable int id) throws ChangeSetPersister.NotFoundException {
+    public Utilisateur getUtilisateur(@PathVariable int id) {
         return utilisateurService.findById(id);
     }
 
@@ -35,7 +34,7 @@ public class UtilisateurController {
     }
 
     @DeleteMapping("/{id}")
-    public void deleteUtilisateur(@PathVariable int id) throws ChangeSetPersister.NotFoundException {
+    public void deleteUtilisateur(@PathVariable int id) {
         utilisateurService.delete(id);
     }
 }
