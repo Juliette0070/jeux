@@ -1,50 +1,68 @@
 package com.polytech.jeux.service;
 
+import com.polytech.jeux.dto.UtilisateurDTO;
 import com.polytech.jeux.entity.Utilisateur;
+import com.polytech.jeux.mapper.UtilisateurMapper;
 import com.polytech.jeux.repository.UtilisateurRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @Transactional
 public class UtilisateurService {
     @Autowired //baeldung
     private UtilisateurRepository utilisateurRepository;
+    @Autowired
+    private UtilisateurMapper utilisateurMapper;
 
-    public Utilisateur save(Utilisateur utilisateur) {
-        return utilisateurRepository.save(utilisateur);
+    public UtilisateurDTO add(UtilisateurDTO utilisateurDTO) {
+        Utilisateur utilisateur = utilisateurMapper.toEntity(utilisateurDTO);
+        Utilisateur utilisateurSaved = utilisateurRepository.save(utilisateur);
+        return utilisateurMapper.toDto(utilisateurSaved);
     }
 
-    public Utilisateur findById(int id) throws NotFoundException {
-        Utilisateur utilisateur = utilisateurRepository.findById(id).orElse(null);
-        if (utilisateur == null) {
+    public UtilisateurDTO findById(int id) throws NotFoundException {
+        Optional<Utilisateur> utilisateurOptional = utilisateurRepository.findById(id);
+        if (utilisateurOptional.isEmpty()) {
             throw new NotFoundException();
         }
-        return utilisateur;
+        return utilisateurMapper.toDto(utilisateurOptional.get());
     }
 
-    public List<Utilisateur> findAll() {
-        return utilisateurRepository.findAll();
+    public List<UtilisateurDTO> findAll() {
+        List<Utilisateur> utilisateurs = utilisateurRepository.findAll();
+        List<UtilisateurDTO> utilisateurListDto = new ArrayList<>();
+
+        for (Utilisateur utilisateur : utilisateurs) {
+            utilisateurListDto.add(utilisateurMapper.toDto(utilisateur));
+        }
+        return utilisateurListDto;
     }
 
-    public Utilisateur update(int id, Utilisateur utilisateur) {
-        Utilisateur util = utilisateurRepository.findById(id).orElse(null);
-        if  (util == null) {
+    public UtilisateurDTO update(int id, UtilisateurDTO utilisateurDTO) {
+        Optional<Utilisateur> utilisateurOptional = utilisateurRepository.findById(id);
+        if  (utilisateurOptional.isEmpty()) {
             throw new RuntimeException();
         }
-        util.setNom(utilisateur.getNom());
-        util.setPrenom(utilisateur.getPrenom());
-        util.setMail(utilisateur.getMail());
-        util.setPassword(utilisateur.getPassword());
-        utilisateurRepository.save(util);
-        return util;
+        Utilisateur utilisateur = utilisateurOptional.get();
+        utilisateur.setNom(utilisateur.getNom());
+        utilisateur.setPrenom(utilisateur.getPrenom());
+        utilisateur.setMail(utilisateur.getMail());
+        utilisateur.setPassword(utilisateur.getPassword());
+        Utilisateur utilisateurUpdated = utilisateurRepository.save(utilisateur);
+        return utilisateurMapper.toDto(utilisateurUpdated);
     }
 
     public void delete(int id) throws NotFoundException {
-        utilisateurRepository.delete(findById(id));
+        Optional<Utilisateur> utilisateurOptional = utilisateurRepository.findById(id);
+        if (utilisateurOptional.isEmpty()) {
+            throw new NotFoundException();
+        }
     }
 }
