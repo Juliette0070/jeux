@@ -1,0 +1,30 @@
+<h1>Modifier l'utilisateur</h1>
+@if (utilisateur(); as user) {
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label for="prenom">Prénom</label>
+    <input type="text" id="prenom" formControlName="prenom">
+
+    <label for="nom">Nom</label>
+    <input type="text" id="nom" formControlName="nom">
+
+    <label for="mail">Adresse e-mail</label>
+    <input type="email" id="mail" formControlName="mail">
+
+    <label for="password">Mot de passe</label>
+    <input type="password" id="password" formControlName="password">
+
+    <label for="username">Nom d'utilisateur</label>
+    <input type="text" id="username" formControlName="username">
+
+    <button type="submit" [disabled]="form.invalid || isSaving()">Enregistrer</button>
+  </form>
+
+  @if (saveSuccess()) {
+    <p>Utilisateur modifié avec succès.</p>
+  }
+  @if (saveError(); as error) {
+    <p role="alert">{{ error }}</p>
+  }
+} @else {
+  <p>Utilisateur non trouvé</p>
+}

@@ -1,0 +1,9 @@
+<h1>Utilisateur</h1>
+@if (utilisateur(); as user) {
+  <p>{{ user.prenom }} {{ user.nom }} <a class="noStyle" href="/utilisateurs/{{ user.id }}/modifier" routerlink="/" routerlinkactive="active">🖊️</a></p>
+  <p>{{ user.mail }}</p>
+  <p>{{ user.password }}</p>
+  <p>{{ user.username }}</p>
+} @else {
+  <p>Utilisateur non trouvé</p>
+}
