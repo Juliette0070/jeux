@@ -19,7 +19,7 @@ export class UtilisateurService {
     }
 
     create(u: Omit<Utilisateur, 'id'>): Observable<Utilisateur> {
-        return this.http.post<Utilisateur>(this.url, u);
+        return this.http.post<Utilisateur>(this.url, { id: 0, ...u });
     }
 
     update(id: number, u: Utilisateur): Observable<Utilisateur> {

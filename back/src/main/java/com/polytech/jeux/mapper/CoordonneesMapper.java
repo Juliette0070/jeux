@@ -2,8 +2,10 @@ package com.polytech.jeux.mapper;
 
 import com.polytech.jeux.dto.CoordonneesDTO;
 import com.polytech.jeux.entity.Coordonnees;
+import org.springframework.stereotype.Component;
 
 
+@Component
 public class CoordonneesMapper {
     public static CoordonneesDTO toDto(Coordonnees coordonnees){
         return new CoordonneesDTO(

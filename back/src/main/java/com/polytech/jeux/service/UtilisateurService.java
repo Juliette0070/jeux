@@ -51,10 +51,11 @@ public class UtilisateurService {
             throw new RuntimeException();
         }
         Utilisateur utilisateur = utilisateurOptional.get();
-        utilisateur.setNom(utilisateur.getNom());
-        utilisateur.setPrenom(utilisateur.getPrenom());
-        utilisateur.setMail(utilisateur.getMail());
-        utilisateur.setPassword(utilisateur.getPassword());
+        utilisateur.setNom(utilisateurDTO.nom());
+        utilisateur.setPrenom(utilisateurDTO.prenom());
+        utilisateur.setMail(utilisateurDTO.mail());
+        utilisateur.setPassword(utilisateurDTO.password());
+        utilisateur.setUsername(utilisateurDTO.username());
         Utilisateur utilisateurUpdated = utilisateurRepository.save(utilisateur);
         return utilisateurMapper.toDto(utilisateurUpdated);
     }
