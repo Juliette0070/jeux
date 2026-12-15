@@ -3,8 +3,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { UtilisateurService } from '../../services/utilisateur';
 import { ActivatedRoute, Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { switchMap, tap } from 'rxjs';
-import { Utilisateur } from '../../models/utilisateur.model';
+import { catchError, map, of, switchMap, tap } from 'rxjs';
 
 @Component({
   selector: 'app-utilisateur-form',
@@ -30,46 +29,62 @@ export class UtilisateurForm {
 
   isSaving = signal(false);
   saveError = signal<string | null>(null);
-  saveSuccess = signal(false);
+
+  isEditMode = toSignal(
+    this.route.params.pipe(map(params => params['id'] !== undefined)),
+    { initialValue: false }
+  );
 
   utilisateur = toSignal(
     this.route.params.pipe(
-      switchMap(params =>
-        this.utilisateurService
-          .getById(Number(params['id']))
-          .pipe(tap(utilisateur => this.form.patchValue(utilisateur)))
-      )
+      switchMap(params => {
+        const id = params['id'];
+
+        if (id === undefined) {
+          return of(null);
+        }
+
+        return this.utilisateurService.getById(Number(id)).pipe(
+          tap(utilisateur => this.form.patchValue(utilisateur)),
+          catchError(() => {
+            this.saveError.set("Impossible de charger l'utilisateur.");
+            return of(null);
+          })
+        );
+      })
     ),
     { initialValue: null }
   );
 
   onSubmit(): void {
-    const utilisateur = this.utilisateur();
+    const existingUtilisateur = this.utilisateur();
 
-    if (!utilisateur || this.form.invalid || this.isSaving()) {
+    if (
+      this.form.invalid ||
+      this.isSaving() ||
+      (this.isEditMode() && !existingUtilisateur)
+    ) {
       return;
     }
 
-    const updatedUtilisateur: Utilisateur = {
-      id: utilisateur.id,
-      ...this.form.getRawValue(),
-    };
-
     this.isSaving.set(true);
     this.saveError.set(null);
-    this.saveSuccess.set(false);
 
-    this.utilisateurService.update(utilisateur.id, updatedUtilisateur).subscribe({
+    const formValue = this.form.getRawValue();
+    const saveRequest = existingUtilisateur
+      ? this.utilisateurService.update(existingUtilisateur.id, {
+          id: existingUtilisateur.id,
+          ...formValue,
+        })
+      : this.utilisateurService.create(formValue);
+
+    saveRequest.subscribe({
       next: savedUtilisateur => {
-        this.form.patchValue(savedUtilisateur);
-        this.form.markAsPristine();
-        this.saveSuccess.set(true);
         this.isSaving.set(false);
-        // rediriger vers la page de l'utilisateur après la sauvegarde réussie
-        return this.router.navigate(['../'], { relativeTo: this.route });
+        void this.router.navigate(['/utilisateurs', savedUtilisateur.id]);
       },
       error: () => {
-        this.saveError.set("Impossible de modifier l'utilisateur.");
+        this.saveError.set("Impossible d'enregistrer l'utilisateur.");
         this.isSaving.set(false);
       },
     });

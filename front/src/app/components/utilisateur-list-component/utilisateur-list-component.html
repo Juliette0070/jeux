@@ -3,4 +3,7 @@
     @for (utilisateur of utilisateurs | async; track $index) {
         <li><a href="/utilisateurs/{{ utilisateur.id }}" routerlink="/" routerlinkactive="active">{{ utilisateur.username }} - {{ utilisateur.prenom }} {{ utilisateur.nom }}</a> <a class="noStyle" href="/utilisateurs/{{ utilisateur.id }}/modifier" routerlink="/" routerlinkactive="active">🖊️</a></li>
     }
+    @empty {
+        <li>Aucun utilisateur</li>
+    }
 </ul>
