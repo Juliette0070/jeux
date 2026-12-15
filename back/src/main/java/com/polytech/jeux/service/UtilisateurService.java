@@ -64,5 +64,6 @@ public class UtilisateurService {
         if (utilisateurOptional.isEmpty()) {
             throw new NotFoundException();
         }
+        utilisateurRepository.delete(utilisateurOptional.get());
     }
 }

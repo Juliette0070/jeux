@@ -4,6 +4,7 @@ Faire:
 ```bash
 git add .
 git commit -m "[message de commit]"
+git pull
 git push
 ```
 
