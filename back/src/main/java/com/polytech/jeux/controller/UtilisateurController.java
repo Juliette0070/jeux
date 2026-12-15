@@ -1,8 +1,12 @@
 package com.polytech.jeux.controller;
 
+import com.polytech.jeux.dto.UtilisateurDTO;
 import com.polytech.jeux.entity.Utilisateur;
+import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
 import com.polytech.jeux.service.UtilisateurService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -10,31 +14,37 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/users")
 public class UtilisateurController {
-    @Autowired
-    private UtilisateurService utilisateurService;
+
+    private final UtilisateurService utilisateurService;
+
+    public UtilisateurController(UtilisateurService utilisateurService) {
+        this.utilisateurService = utilisateurService;
+    }
 
     @GetMapping
-    public List<Utilisateur> getUtilisateurs() {
-        return utilisateurService.findAll();
+    public ResponseEntity<List<UtilisateurDTO>> getUtilisateurs() {
+        return ResponseEntity.ok(utilisateurService.findAll());
     }
 
     @GetMapping("/{id}")
-    public Utilisateur getUtilisateur(@PathVariable int id) {
-        return utilisateurService.findById(id);
+    public ResponseEntity<UtilisateurDTO> getById(@PathVariable int id) throws NotFoundException {
+        return ResponseEntity.ok(utilisateurService.findById(id));
     }
 
     @PostMapping
-    public Utilisateur createUtilisateur(@RequestBody Utilisateur utilisateur) {
-        return utilisateurService.save(utilisateur);
+    public ResponseEntity<UtilisateurDTO> createUtilisateur(@RequestBody UtilisateurDTO utilisateurDTO) {
+        UtilisateurDTO created = utilisateurService.add(utilisateurDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @PutMapping("/{id}")
-    public Utilisateur updateUtilisateur(@PathVariable int id, @RequestBody Utilisateur utilisateur) {
-        return utilisateurService.update(id, utilisateur);
+    public ResponseEntity<UtilisateurDTO> updateUtilisateur(@PathVariable int id, @RequestBody UtilisateurDTO utilisateurDTO) throws NotFoundException {
+        return ResponseEntity.ok(utilisateurService.update(id, utilisateurDTO));
     }
 
     @DeleteMapping("/{id}")
-    public void deleteUtilisateur(@PathVariable int id) {
+    public ResponseEntity<Void> deleteUtilisateur(@PathVariable int id) throws NotFoundException {
         utilisateurService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }
