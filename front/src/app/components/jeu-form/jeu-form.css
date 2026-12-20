@@ -1,0 +1,9 @@
+form {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+}
+
+form>* {
+    margin: 3px;
+}

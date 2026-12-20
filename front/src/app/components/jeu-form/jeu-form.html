@@ -1,0 +1,29 @@
+<h1>{{ isEditMode() ? "Modifier l'utilisateur" : "Créer un utilisateur" }}</h1>
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label for="nom">Nom</label>
+    <input type="text" id="nom" formControlName="nom">
+
+    <label for="quantite">Quantité</label>
+    <input type="number" id="quantite" formControlName="quantite">
+
+    <label for="description">Description</label>
+    <textarea id="description" formControlName="description"></textarea>
+
+    <fieldset formGroupName="coordonnees">
+        <legend>Coordonnées</legend>
+
+        <label for="latitude">Latitude</label>
+        <input type="text" id="latitude" formControlName="latitude">
+
+        <label for="longitude">Longitude</label>
+        <input type="text" id="longitude" formControlName="longitude">
+    </fieldset>
+
+    <button type="submit" [disabled]="form.invalid || isSaving()">
+        {{ isEditMode() ? "Modifier" : "Créer" }}
+    </button>
+</form>
+
+@if (saveError(); as error) {
+    <p role="alert">{{ error }}</p>
+}

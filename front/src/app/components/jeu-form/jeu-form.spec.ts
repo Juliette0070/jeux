@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { JeuxComponent } from './jeux-component';
+import { JeuForm } from './jeu-form';
 
-describe('JeuxComponent', () => {
-  let component: JeuxComponent;
-  let fixture: ComponentFixture<JeuxComponent>;
+describe('JeuForm', () => {
+  let component: JeuForm;
+  let fixture: ComponentFixture<JeuForm>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [JeuxComponent],
+      imports: [JeuForm],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(JeuxComponent);
+    fixture = TestBed.createComponent(JeuForm);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

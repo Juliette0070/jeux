@@ -1,0 +1,9 @@
+<h1>Jeu</h1>
+@if (jeu(); as jeu) {
+  <p>{{ jeu.nom }} <a class="noStyle" href="/jeux/{{ jeu.id }}/modifier" routerlink="/" routerlinkactive="active">🖊️</a></p>
+  <p>{{ jeu.description }}</p>
+  <p>Quantité: {{ jeu.quantite }}</p>
+  <p>Coordonnées à venir</p>
+} @else {
+  <p>Jeu non trouvé</p>
+}
