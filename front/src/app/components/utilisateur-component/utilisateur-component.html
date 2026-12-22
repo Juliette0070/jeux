@@ -1,6 +1,6 @@
 <h1>Utilisateur</h1>
 @if (utilisateur(); as user) {
-  <p>{{ user.prenom }} {{ user.nom }} <a class="noStyle" href="/utilisateurs/{{ user.id }}/modifier" routerlink="/" routerlinkactive="active">🖊️</a></p>
+  <p>{{ user.prenom }} {{ user.nom }} <a class="noStyle" href="/utilisateurs/{{ user.id }}/modifier" routerlink="/" routerlinkactive="active">🖊️</a> <app-utilisateur-suppression [id]="user.id"></app-utilisateur-suppression></p>
   <p>{{ user.mail }}</p>
   <p>{{ user.password }}</p>
   <p>{{ user.username }}</p>

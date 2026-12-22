@@ -83,7 +83,8 @@ public class JeuxService {
     public void delete(int id) {
         Optional<Jeux> existingJeux = jeuxRepository.findById(id);
         Jeux jeux = existingJeux.get();
-        coordonneesRepository.findByJeuxId(id);
+        Coordonnees coordonnees =  coordonneesRepository.findByJeuxId(id);
+        coordonneesRepository.delete(coordonnees);
         jeuxRepository.delete(jeux);
     }
 }

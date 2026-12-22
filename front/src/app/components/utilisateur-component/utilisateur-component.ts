@@ -3,10 +3,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { UtilisateurService } from '../../services/utilisateur';
 import { ActivatedRoute } from '@angular/router';
+import { UtilisateurSuppression } from '../utilisateur-suppression/utilisateur-suppression';
 
 @Component({
   selector: 'app-utilisateur-component',
-  imports: [],
+  imports: [UtilisateurSuppression],
   templateUrl: './utilisateur-component.html',
   styleUrl: './utilisateur-component.css',
   providers: [UtilisateurService]

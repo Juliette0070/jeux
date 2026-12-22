@@ -3,10 +3,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { JeuxService } from '../../services/jeux';
+import { JeuSuppression } from '../jeu-suppression/jeu-suppression';
 
 @Component({
   selector: 'app-jeu-component',
-  imports: [],
+  imports: [JeuSuppression],
   templateUrl: './jeu-component.html',
   styleUrl: './jeu-component.css',
 })
