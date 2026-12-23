@@ -4,7 +4,7 @@
   <p>{{ jeu.description }}</p>
   <p>Quantité: {{ jeu.quantite }}</p>
   <p>Coordonnées : {{ jeu.coordonnees.latitude }}, {{ jeu.coordonnees.longitude }}</p>
-  <app-map [jeux]="[jeu]"></app-map>
+  <app-map [jeux]="[jeu]" [zoom]="12" size="compact"></app-map>
 } @else {
   <p>Jeu non trouvé</p>
 }

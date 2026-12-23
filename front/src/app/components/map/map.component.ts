@@ -1,21 +1,34 @@
 import { Component, AfterViewInit, Input } from '@angular/core';
 import * as L from 'leaflet';
 import { JeuxModel } from '../../models/jeux.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-map',
   templateUrl: './map.component.html',
-  styleUrls: ['./map.component.css']
+  styleUrls: ['./map.component.css'],
+  host: {
+    '[class.map-full]': 'size === "full"',
+    '[class.map-compact]': 'size === "compact"'
+  }
 })
 export class MapComponent implements AfterViewInit {
   @Input() jeux: Array<JeuxModel> = [];
+  @Input() zoom = 10;
+  @Input() size: 'full' | 'compact' = 'compact';
 
   private map!: L.Map;
 
+  constructor(private router: Router) { }
+
   private initMap(): void {
+    if (this.jeux.length === 0) {
+      return;
+    }
+
     this.map = L.map('map', {
       center: [ Number(this.jeux[0].coordonnees.latitude), Number(this.jeux[0].coordonnees.longitude) ],
-      zoom: 3
+      zoom: this.zoom
     });
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -25,7 +38,7 @@ export class MapComponent implements AfterViewInit {
     }).addTo(this.map);
 
     for (const jeu of this.jeux) {
-      L.marker([Number(jeu.coordonnees.latitude), Number(jeu.coordonnees.longitude)], {
+      const marker = L.marker([Number(jeu.coordonnees.latitude), Number(jeu.coordonnees.longitude)], {
         icon: L.icon({
           iconSize: [ 25, 41 ],
           iconAnchor: [ 12, 41 ],
@@ -37,11 +50,16 @@ export class MapComponent implements AfterViewInit {
         riseOnHover: true
       })
         .addTo(this.map)
-        .bindPopup(jeu.nom + ": " + jeu.description);
+        .bindTooltip(jeu.nom, {
+          direction: 'top',
+          offset: [0, -41]
+        });
+
+      marker.on('click', () => {
+        void this.router.navigate(['/jeux', jeu.id]);
+      });
     }
   }
-
-  constructor() { }
 
   ngAfterViewInit(): void {
     this.initMap();

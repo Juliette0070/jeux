@@ -22,6 +22,4 @@ export class JeuComponent {
     ),
     { initialValue: null }
   )
-
-  jeuMap = [this.jeu];
 }
