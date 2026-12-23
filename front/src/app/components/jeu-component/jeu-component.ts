@@ -4,10 +4,11 @@ import { ActivatedRoute } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { JeuxService } from '../../services/jeux';
 import { JeuSuppression } from '../jeu-suppression/jeu-suppression';
+import { MapComponent } from '../map/map.component';
 
 @Component({
   selector: 'app-jeu-component',
-  imports: [JeuSuppression],
+  imports: [JeuSuppression, MapComponent],
   templateUrl: './jeu-component.html',
   styleUrl: './jeu-component.css',
 })
@@ -21,4 +22,6 @@ export class JeuComponent {
     ),
     { initialValue: null }
   )
+
+  jeuMap = [this.jeu];
 }
