@@ -1,0 +1,28 @@
+<div>
+  <h2>Page de Connexion</h2>
+  <p>Vous devez être connecté pour accéder à la page</p>
+
+  <form (ngSubmit)="onSubmit()">
+    <div>
+      <label for="username">Username</label>
+      <input
+        id="username"
+        type="text"
+        name="username"
+        [(ngModel)]="username"
+      />
+    </div>
+    <div>
+      <label for="password">Username</label>
+      <input
+        id="password"
+        type="text"
+        name="password"
+        [(ngModel)]="password"
+      />
+    </div>
+    <p *ngIf="messageErreur">{{ messageErreur }}</p>
+
+    <button type="submit">LOGIN</button>
+  </form>
+</div>
