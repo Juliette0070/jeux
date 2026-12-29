@@ -1,4 +1,4 @@
-export interface Utilisateur {
+export interface UtilisateurModel {
   id: number;
   prenom: string;
   nom: string;

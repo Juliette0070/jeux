@@ -78,8 +78,10 @@ export class UtilisateurForm {
         })
       : this.utilisateurService.create(formValue);
 
+    console.log(saveRequest);
     saveRequest.subscribe({
       next: savedUtilisateur => {
+        console.log(savedUtilisateur);
         this.isSaving.set(false);
         void this.router.navigate(['/utilisateurs', savedUtilisateur.id]);
       },

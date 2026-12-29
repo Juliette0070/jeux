@@ -1,2 +1,10 @@
 <h1>Page d'accueil</h1>
-<app-map-component></app-map-component>
+@if (jeux$ | async; as jeux) {
+  @if (jeux.length > 0) {
+    <app-map [jeux]="jeux" [zoom]="12" size="full"></app-map>
+  } @else {
+    <p>Aucun jeu à afficher sur la carte</p>
+  }
+} @else {
+  <p>Chargement de la carte</p>
+}

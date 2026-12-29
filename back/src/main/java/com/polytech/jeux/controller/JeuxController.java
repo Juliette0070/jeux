@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/jeux")
+@RequestMapping("/api/v1/jeux")
 public class JeuxController {
 
     private final JeuxService jeuxService;

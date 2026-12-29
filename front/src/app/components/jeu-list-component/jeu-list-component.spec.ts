@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MapComponent } from './map-component';
+import { JeuListComponent } from './jeu-list-component';
 
-describe('MapComponent', () => {
-  let component: MapComponent;
-  let fixture: ComponentFixture<MapComponent>;
+describe('JeuListComponent', () => {
+  let component: JeuListComponent;
+  let fixture: ComponentFixture<JeuListComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MapComponent],
+      imports: [JeuListComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(MapComponent);
+    fixture = TestBed.createComponent(JeuListComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

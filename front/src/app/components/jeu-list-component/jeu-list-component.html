@@ -1,0 +1,9 @@
+<h1>Jeux</h1>
+<ul>
+    @for (jeu of jeux | async; track $index) {
+        <li><a href="/jeux/{{ jeu.id }}" routerlink="/" routerlinkactive="active">{{ jeu.nom }}</a> <a class="noStyle" href="/jeux/{{ jeu.id }}/modifier" routerlink="/" routerlinkactive="active">🖊️</a></li>
+    }
+    @empty {
+        <li>Aucun jeu</li>
+    }
+</ul>

@@ -2,7 +2,9 @@ package com.polytech.jeux.mapper;
 
 import com.polytech.jeux.dto.UtilisateurDTO;
 import com.polytech.jeux.entity.Utilisateur;
+import org.springframework.stereotype.Component;
 
+@Component
 public class UtilisateurMapper {
     public static UtilisateurDTO toDto(Utilisateur utilisateur){
         return new UtilisateurDTO(
