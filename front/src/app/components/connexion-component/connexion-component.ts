@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
-import { Utilisateur } from '../../models/utilisateur.model';
-import { Router } from '@angular/'
+import { UtilisateurModel } from '../../models/utilisateur.model';
+import { Router } from '@angular/router'
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-connexion-component',
-  imports: [],
+  imports: [CommonModule, FormsModule],
   templateUrl: './connexion-component.html',
   styleUrl: './connexion-component.css',
 })
