@@ -16,16 +16,17 @@
     }
   </select>
 
-  <label for="reservation">Quantité réservée</label>
-  <input type="number" id="reservation" formControlName="reservation"
-    min="1" [max]="availableQuantity()" [disabled]="availableQuantity() === 0"
-    (input)="clampQuantity()">
-
   <label for="date_debut">Date de début</label>
   <input type="datetime-local" id="date_debut" formControlName="date_debut" [min]="todayLocal()">
 
   <label for="date_fin">Date de fin</label>
   <input type="datetime-local" id="date_fin" formControlName="date_fin" [min]="form.controls.date_debut.value">
+
+  <label for="reservation">Quantité réservée</label>
+  <input type="number" id="reservation" formControlName="reservation"
+    min="1" [max]="periodIsComplete() ? availableQuantity() : null"
+    [disabled]="!periodIsComplete()"
+    (input)="clampQuantity()">
 
   <button type="submit" [disabled]="form.invalid || isSaving()">
     {{ isEditMode() ? "Modifier" : "Créer" }}

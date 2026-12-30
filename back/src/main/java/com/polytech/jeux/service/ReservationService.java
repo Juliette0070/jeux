@@ -14,7 +14,6 @@ import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Comparator;
 
@@ -98,7 +97,10 @@ public class ReservationService {
     }
 
     private void validate(ReservationDTO dto, Integer ignoredId) {
-        if (dto.date_debut().isBefore(LocalDate.now().atStartOfDay())) {
+        if (dto.date_debut() == null || dto.date_fin() == null) {
+            throw new IllegalArgumentException("Les dates de début et de fin sont obligatoires.");
+        }
+        if (dto.date_debut().isBefore(java.time.LocalDateTime.now())) {
             throw new IllegalArgumentException("La réservation ne peut pas commencer avant aujourd'hui.");
         }
         if (!dto.date_fin().isAfter(dto.date_debut())) {

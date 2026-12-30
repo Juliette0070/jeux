@@ -9,6 +9,7 @@ import { UtilisateurService } from '../../services/utilisateur';
 import { JeuxService } from '../../services/jeux';
 import { ReservationModel } from '../../models/reservation.model';
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-reservation-form',
@@ -38,16 +39,6 @@ export class ReservationForm {
   isSaving = signal(false);
   saveError = signal<string | null>(null);
 
-  constructor() {
-    this.form.valueChanges.subscribe(() => {
-      const maximum = this.availableQuantity();
-      const quantity = Number(this.form.controls.reservation.value);
-      if (quantity > maximum) {
-        this.form.controls.reservation.setValue(maximum);
-      }
-    });
-  }
-  
   isEditMode = toSignal(
     this.route.params.pipe(map(params => params['id'] !== undefined)),
     { initialValue: false }
@@ -143,13 +134,24 @@ export class ReservationForm {
     return Math.max(0, jeu.quantite - maxUsed);
   }
 
+  periodIsComplete(): boolean {
+    const jeuId = Number(this.form.controls.jeux_id.value);
+    const debut = this.toDate(this.form.controls.date_debut.value);
+    const fin = this.toDate(this.form.controls.date_fin.value);
+    return jeuId > 0 && debut !== null && fin !== null && fin > debut;
+  }
+
   clampQuantity(): void {
+    if (!this.periodIsComplete()) {
+      return;
+    }
+
     const maximum = this.availableQuantity();
     const quantity = Number(this.form.controls.reservation.value);
     if (quantity > maximum) {
       this.form.controls.reservation.setValue(maximum);
     } else if (quantity < 0) {
-      this.form.controls.reservation.setValue(0);
+      this.form.controls.reservation.setValue(1);
     }
   }
 
@@ -172,7 +174,7 @@ export class ReservationForm {
       const fin = this.toDate(values.date_fin);
       const now = new Date();
 
-      if (debut && debut < new Date(now.getFullYear(), now.getMonth(), now.getDate())) {
+      if (debut && debut < now) {
         errors['dateInPast'] = true;
       }
       if (debut && fin && fin <= debut) {
@@ -222,8 +224,12 @@ export class ReservationForm {
         this.isSaving.set(false);
         void this.router.navigate(['/reservations', savedReservation.id]);
       },
-      error: () => {
-        this.saveError.set("Impossible d'enregistrer la réservation.");
+      error: (error: HttpErrorResponse) => {
+        this.saveError.set(
+          typeof error.error === 'string'
+            ? error.error
+            : "Impossible d'enregistrer la réservation."
+        );
         this.isSaving.set(false);
       },
     });
