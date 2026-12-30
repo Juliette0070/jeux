@@ -14,6 +14,9 @@ import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.Comparator;
 
 
 @Service
@@ -29,6 +32,7 @@ public class ReservationService {
     private ReservationMapper reservationMapper;
 
     public ReservationDTO add(ReservationDTO dto) throws NotFoundException {
+        validate(dto, null);
         if (utilisateurRepository.findById(dto.utilisateur_id()).isEmpty()) {
             throw new NotFoundException();
         }
@@ -66,6 +70,7 @@ public class ReservationService {
         if (opt.isEmpty()) {
             throw new NotFoundException();
         }
+        validate(dto, id);
         if (utilisateurRepository.findById(dto.utilisateur_id()).isEmpty()) {
             throw new NotFoundException();
         }
@@ -90,5 +95,64 @@ public class ReservationService {
             throw new NotFoundException();
         }
         reservationRepository.delete(opt.get());
+    }
+
+    private void validate(ReservationDTO dto, Integer ignoredId) {
+        if (dto.date_debut().isBefore(LocalDate.now().atStartOfDay())) {
+            throw new IllegalArgumentException("La réservation ne peut pas commencer avant aujourd'hui.");
+        }
+        if (!dto.date_fin().isAfter(dto.date_debut())) {
+            throw new IllegalArgumentException("La date de fin doit être après la date de début.");
+        }
+        if (dto.reservation() <= 0) {
+            throw new IllegalArgumentException("La quantité réservée doit être supérieure à zéro.");
+        }
+
+        Optional<com.polytech.jeux.entity.Jeux> jeu = jeuxRepository.findById(dto.jeux_id());
+        if (jeu.isEmpty()) {
+            throw new IllegalArgumentException("Le jeu demandé est introuvable.");
+        }
+
+        List<Reservation> overlapping = reservationRepository.findOverlapping(
+            dto.jeux_id(), dto.date_debut(), dto.date_fin()
+        );
+        int maxUsed = 0;
+        List<LocalDateTime> boundaries = new ArrayList<>();
+        boundaries.add(dto.date_debut());
+        boundaries.add(dto.date_fin());
+
+        for (Reservation reservation : overlapping) {
+            if (ignoredId != null && reservation.getId() == ignoredId) {
+                continue;
+            }
+            boundaries.add(reservation.getDate_debut().isBefore(dto.date_debut())
+                ? dto.date_debut() : reservation.getDate_debut());
+            boundaries.add(reservation.getDate_fin().isAfter(dto.date_fin())
+                ? dto.date_fin() : reservation.getDate_fin());
+        }
+
+        boundaries = boundaries.stream().distinct().sorted(Comparator.naturalOrder()).toList();
+        for (int i = 0; i < boundaries.size() - 1; i++) {
+            LocalDateTime segmentStart = boundaries.get(i);
+            LocalDateTime segmentEnd = boundaries.get(i + 1);
+            int used = 0;
+            for (Reservation reservation : overlapping) {
+                if (ignoredId != null && reservation.getId() == ignoredId) {
+                    continue;
+                }
+                if (reservation.getDate_debut().isBefore(segmentEnd)
+                    && reservation.getDate_fin().isAfter(segmentStart)) {
+                    used += reservation.getReservation();
+                }
+            }
+            maxUsed = Math.max(maxUsed, used);
+        }
+
+        int available = jeu.get().getQuantite() - maxUsed;
+        if (dto.reservation() > available) {
+            throw new IllegalArgumentException(
+                "Seulement " + available + " exemplaire(s) disponible(s) sur cette période."
+            );
+        }
     }
 }

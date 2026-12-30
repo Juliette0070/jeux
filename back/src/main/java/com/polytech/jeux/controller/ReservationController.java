@@ -31,14 +31,22 @@ public class ReservationController {
     }
 
     @PostMapping
-    public ResponseEntity<ReservationDTO> createReservation(@RequestBody ReservationDTO dto) throws NotFoundException {
-        ReservationDTO created = reservationService.add(dto);
-        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    public ResponseEntity<?> createReservation(@RequestBody ReservationDTO dto) throws NotFoundException {
+        try {
+            ReservationDTO created = reservationService.add(dto);
+            return ResponseEntity.status(HttpStatus.CREATED).body(created);
+        } catch (IllegalArgumentException error) {
+            return ResponseEntity.badRequest().body(error.getMessage());
+        }
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ReservationDTO> updateReservation(@PathVariable int id, @RequestBody ReservationDTO dto) throws NotFoundException {
-        return ResponseEntity.ok(reservationService.update(id, dto));
+    public ResponseEntity<?> updateReservation(@PathVariable int id, @RequestBody ReservationDTO dto) throws NotFoundException {
+        try {
+            return ResponseEntity.ok(reservationService.update(id, dto));
+        } catch (IllegalArgumentException error) {
+            return ResponseEntity.badRequest().body(error.getMessage());
+        }
     }
 
     @DeleteMapping("/{id}")

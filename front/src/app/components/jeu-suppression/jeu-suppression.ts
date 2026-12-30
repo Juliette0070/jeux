@@ -1,5 +1,5 @@
-import { Component, inject, Input } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, inject, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { JeuxService } from '../../services/jeux';
 
 @Component({
@@ -8,14 +8,15 @@ import { JeuxService } from '../../services/jeux';
   templateUrl: './jeu-suppression.html',
   styleUrl: './jeu-suppression.css',
 })
-export class JeuSuppression {
+export class JeuSuppression implements OnInit {
   private jeuxService = inject(JeuxService);
   private router = inject(Router);
-  // id donnée par le parent
-  @Input() id!: number;
+  private route = inject(ActivatedRoute);
 
-  deleteJeu(id: number) {
+  ngOnInit(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
     if (!window.confirm('Voulez-vous vraiment supprimer ce jeu ?')) {
+      void this.router.navigate(['/jeux']);
       return;
     }
 
@@ -25,6 +26,7 @@ export class JeuSuppression {
       },
       error: (err) => {
         console.error(`Error deleting jeu with id ${id}:`, err);
+        void this.router.navigate(['/jeux']);
       }
     });
   }

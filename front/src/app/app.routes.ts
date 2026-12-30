@@ -1,22 +1,33 @@
 import { Routes } from '@angular/router';
-import {UtilisateurComponent} from './components/utilisateur-component/utilisateur-component';
-import {HomeComponent} from './components/home-component/home-component';
-import {JeuComponent} from './components/jeu-component/jeu-component';
+import { HomeComponent } from './components/home-component/home-component';
 import { UtilisateurListComponent } from './components/utilisateur-list-component/utilisateur-list-component';
 import { UtilisateurForm } from './components/utilisateur-form/utilisateur-form';
-import { JeuForm } from './components/jeu-form/jeu-form';
+import { UtilisateurSuppression } from './components/utilisateur-suppression/utilisateur-suppression';
+import { UtilisateurComponent } from './components/utilisateur-component/utilisateur-component';
 import { JeuListComponent } from './components/jeu-list-component/jeu-list-component';
+import { JeuForm } from './components/jeu-form/jeu-form';
+import { JeuSuppression } from './components/jeu-suppression/jeu-suppression';
+import { JeuComponent } from './components/jeu-component/jeu-component';
+import { ReservationListComponent } from './components/reservation-list-component/reservation-list-component';
+import { ReservationForm } from './components/reservation-form/reservation-form';
+import { ReservationSuppression } from './components/reservation-suppression/reservation-suppression';
+import { ReservationComponent } from './components/reservation-component/reservation-component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'utilisateurs', component: UtilisateurListComponent },
   { path: 'utilisateurs/creer', component: UtilisateurForm },
   { path: 'utilisateurs/:id/modifier', component: UtilisateurForm },
-  { path: 'utilisateurs/:id/supprimer', component: UtilisateurForm },
+  { path: 'utilisateurs/:id/supprimer', component: UtilisateurSuppression },
   { path: 'utilisateurs/:id', component: UtilisateurComponent },
   { path: 'jeux', component: JeuListComponent },
   { path: 'jeux/creer', component: JeuForm },
   { path: 'jeux/:id/modifier', component: JeuForm },
-  { path: 'jeux/:id/supprimer', component: JeuComponent },
-  { path: 'jeux/:id', component: JeuComponent }
+  { path: 'jeux/:id/supprimer', component: JeuSuppression },
+  { path: 'jeux/:id', component: JeuComponent },
+  { path: 'reservations', component: ReservationListComponent },
+  { path: 'reservations/creer', component: ReservationForm },
+  { path: 'reservations/:id/modifier', component: ReservationForm },
+  { path: 'reservations/:id/supprimer', component: ReservationSuppression },
+  { path: 'reservations/:id', component: ReservationComponent }
 ];
