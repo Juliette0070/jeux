@@ -31,13 +31,19 @@ export class ReservationForm {
   form = new FormGroup({
     utilisateur_id: new FormControl(0, { nonNullable: true, validators: Validators.required }),
     jeux_id: new FormControl(0, { nonNullable: true, validators: Validators.required }),
-    reservation: new FormControl(0, { nonNullable: true, validators: Validators.required }),
+    reservation: new FormControl({ value: 0, disabled: true }, { nonNullable: true, validators: [Validators.required, Validators.min(1)] }),
     date_debut: new FormControl('', { nonNullable: true, validators: Validators.required }),
     date_fin: new FormControl('', { nonNullable: true, validators: Validators.required })
-  }, { validators: [this.validateReservation()] });
+  });
 
   isSaving = signal(false);
   saveError = signal<string | null>(null);
+
+  constructor() {
+    this.form.controls.jeux_id.valueChanges.subscribe(() => this.updateQuantityState());
+    this.form.controls.date_debut.valueChanges.subscribe(() => this.updateQuantityState());
+    this.form.controls.date_fin.valueChanges.subscribe(() => this.updateQuantityState());
+  }
 
   isEditMode = toSignal(
     this.route.params.pipe(map(params => params['id'] !== undefined)),
@@ -60,7 +66,7 @@ export class ReservationForm {
             reservation: reservation.reservation,
             date_debut: this.toDatetimeLocal(reservation.date_debut),
             date_fin: this.toDatetimeLocal(reservation.date_fin),
-          })),
+          }, { emitEvent: true })),
           catchError(() => {
             this.saveError.set("Impossible de charger la réservation.");
             return of(null);
@@ -141,6 +147,14 @@ export class ReservationForm {
     return jeuId > 0 && debut !== null && fin !== null && fin > debut;
   }
 
+  private updateQuantityState(): void {
+    if (this.periodIsComplete()) {
+      this.form.controls.reservation.enable();
+    } else {
+      this.form.controls.reservation.disable();
+    }
+  }
+
   clampQuantity(): void {
     if (!this.periodIsComplete()) {
       return;
@@ -191,6 +205,28 @@ export class ReservationForm {
   }
 
   onSubmit(): void {
+    const debut = this.toDate(this.form.controls.date_debut.value);
+    const fin = this.toDate(this.form.controls.date_fin.value);
+    const quantity = Number(this.form.controls.reservation.value);
+    const now = new Date();
+
+    if (debut && debut < now) {
+      this.saveError.set("La réservation ne peut pas commencer avant maintenant.");
+      return;
+    }
+    if (debut && fin && fin <= debut) {
+      this.saveError.set("La date de fin doit être après la date de début.");
+      return;
+    }
+    if (quantity <= 0) {
+      this.saveError.set("La quantité réservée doit être supérieure à zéro.");
+      return;
+    }
+    if (this.periodIsComplete() && this.availableQuantity() < quantity) {
+      this.saveError.set(`Il reste ${this.availableQuantity()} exemplaire(s) disponible(s) sur cette période.`);
+      return;
+    }
+
     const existingReservation = this.reservation();
 
     if (
