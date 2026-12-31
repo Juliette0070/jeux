@@ -6,7 +6,6 @@ import com.polytech.jeux.entity.Jeux;
 import com.polytech.jeux.entity.Coordonnees;
 import org.springframework.stereotype.Component;
 
-
 @Component
 public class JeuxMapper {
     public static JeuxDTO toDto(Jeux jeux, Coordonnees coordonnees) {
