@@ -5,6 +5,7 @@ import { UtilisateurForm } from './components/utilisateur-form/utilisateur-form'
 import { UtilisateurSuppression } from './components/utilisateur-suppression/utilisateur-suppression';
 import { UtilisateurComponent } from './components/utilisateur-component/utilisateur-component';
 import { JeuListComponent } from './components/jeu-list-component/jeu-list-component';
+import { ConnexionComponent } from './components/connexion-component/connexion-component';
 import { JeuForm } from './components/jeu-form/jeu-form';
 import { JeuSuppression } from './components/jeu-suppression/jeu-suppression';
 import { JeuComponent } from './components/jeu-component/jeu-component';
@@ -15,6 +16,7 @@ import { ReservationComponent } from './components/reservation-component/reserva
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
+  { path: 'connexion', component: ConnexionComponent },
   { path: 'utilisateurs', component: UtilisateurListComponent },
   { path: 'utilisateurs/creer', component: UtilisateurForm },
   { path: 'utilisateurs/:id/modifier', component: UtilisateurForm },

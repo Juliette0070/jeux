@@ -1,7 +1,7 @@
 package com.polytech.jeux.dto;
 
 public record UtilisateurDTO (
-    int id,
+    Integer id,
     String prenom,
     String nom,
     String mail,

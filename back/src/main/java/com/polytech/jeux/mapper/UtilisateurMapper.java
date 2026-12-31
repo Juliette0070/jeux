@@ -19,7 +19,7 @@ public class UtilisateurMapper {
 
     public static Utilisateur toEntity(UtilisateurDTO dto){
         Utilisateur utilisateur = new Utilisateur();
-        utilisateur.setId(dto.id());
+        utilisateur.setId(dto.id() == null ? 0 : dto.id());
         utilisateur.setPrenom(dto.prenom());
         utilisateur.setNom(dto.nom());
         utilisateur.setMail(dto.mail());
