@@ -8,3 +8,21 @@
         <li>Aucun utilisateur</li>
     }
 </ul>
+<h2>Tableau:</h2>
+<table mat-table [dataSource]="dataSource">
+    <ng-container matColumnDef="username">
+        <th mat-header-cell *matHeaderCellDef>Username</th>
+        <td mat-cell *matCellDef="let user">{{ user.username }}</td>
+    </ng-container>
+    <ng-container matColumnDef="nom">
+        <th mat-header-cell *matHeaderCellDef>Nom</th>
+        <td mat-cell *matCellDef="let user">{{ user.nom }}</td>
+    </ng-container>
+    <ng-container matColumnDef="prenom">
+        <th mat-header-cell *matHeaderCellDef>Prenom</th>
+        <td mat-cell *matCellDef="let user">{{ user.prenom }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columnsToDisplay"></tr>
+    <tr mat-row *matRowDef="let row; columns: columnsToDisplay;"></tr>
+</table>
