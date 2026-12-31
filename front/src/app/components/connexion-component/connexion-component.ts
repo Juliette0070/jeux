@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { UtilisateurModel } from '../../models/utilisateur.model';
 import { Router } from '@angular/router'
 import { CommonModule } from '@angular/common';
@@ -16,13 +16,13 @@ export class ConnexionComponent {
   private router = inject(Router);
   username = '';
   motDePasse = '';
-  messageErreur = '';
+  messageErreur = signal('');
 
   connecter(): void {
-    this.messageErreur = '';
+    this.messageErreur.set('');
     this.auth.login(this.username, this.motDePasse).subscribe({
       next: () => this.router.navigate(['/utilisateurs']),
-      error: () => (this.messageErreur = 'Identifiants incorrects'),
+      error: () => this.messageErreur.set('Identifiants incorrects'),
     });
   }
 }

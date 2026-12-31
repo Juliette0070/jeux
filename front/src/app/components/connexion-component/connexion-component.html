@@ -21,8 +21,8 @@
         [(ngModel)]="motDePasse"
       />
     </div>
-    @if (messageErreur) {
-      <p>{{messageErreur}}</p>
+    @if (messageErreur()) {
+      <p>{{ messageErreur() }}</p>
     }
 
     <button type="submit">LOGIN</button>
