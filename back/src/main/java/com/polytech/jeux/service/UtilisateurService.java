@@ -4,10 +4,13 @@ import com.polytech.jeux.dto.UtilisateurDTO;
 import com.polytech.jeux.entity.Utilisateur;
 import com.polytech.jeux.mapper.UtilisateurMapper;
 import com.polytech.jeux.repository.UtilisateurRepository;
+import org.apache.coyote.BadRequestException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -65,5 +68,17 @@ public class UtilisateurService {
             throw new NotFoundException();
         }
         utilisateurRepository.delete(utilisateurOptional.get());
+    }
+
+    public UtilisateurDTO login(UtilisateurDTO utilisateurDTO) {
+        /*if (utilisateurDTO.username() == null || utilisateurDTO.password() == null) {
+            throw new BadRequestException();
+        }*/
+        Utilisateur utilisateur = utilisateurRepository.findByUsername(utilisateurDTO.username())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Identifiants incorrects"));
+        if (!utilisateurDTO.password().equals(utilisateur.getPassword())) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Identifiants incorrects");
+        }
+        return new UtilisateurDTO(utilisateur.getId(), utilisateur.getPrenom(), utilisateur.getNom(), utilisateur.getMail(), null, utilisateur.getUsername());
     }
 }

@@ -37,6 +37,11 @@ public class UtilisateurController {
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
+    @PostMapping("/login")
+    public ResponseEntity<UtilisateurDTO> login(@RequestBody UtilisateurDTO loginRequest) {
+        return ResponseEntity.ok(utilisateurService.login(loginRequest));
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<UtilisateurDTO> updateUtilisateur(@PathVariable int id, @RequestBody UtilisateurDTO utilisateurDTO) throws NotFoundException {
         return ResponseEntity.ok(utilisateurService.update(id, utilisateurDTO));
