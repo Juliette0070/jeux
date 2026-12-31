@@ -2,7 +2,7 @@
   <h2>Page de Connexion</h2>
   <p>Vous devez être connecté pour accéder à la page</p>
 
-  <form (ngSubmit)="onSubmit()">
+  <form (ngSubmit)="connecter()">
     <div>
       <label for="username">Username</label>
       <input
@@ -21,7 +21,9 @@
         [(ngModel)]="motDePasse"
       />
     </div>
-    <p *ngIf="messageErreur">{{ messageErreur }}</p>
+    @if (messageErreur) {
+      <p>{{messageErreur}}</p>
+    }
 
     <button type="submit">LOGIN</button>
   </form>

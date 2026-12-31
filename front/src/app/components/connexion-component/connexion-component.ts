@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { UtilisateurModel } from '../../models/utilisateur.model';
 import { Router } from '@angular/router'
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../services/auth';
 
 @Component({
   selector: 'app-connexion-component',
@@ -11,18 +12,17 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './connexion-component.css',
 })
 export class ConnexionComponent {
+  private auth = inject(AuthService);
+  private router = inject(Router);
   username = '';
   motDePasse = '';
   messageErreur = '';
 
-  constructor(private router: Router) {}
-
-  onSubmit():void {
-    if (!this.username.trim() || !this.motDePasse.trim()) {
-      this.messageErreur = "Merci de saisir votre nom d'utilisateur et votre mot de passe";
-      return;
-    }
+  connecter(): void {
     this.messageErreur = '';
-    this.router.navigate(['/']);
+    this.auth.login(this.username, this.motDePasse).subscribe({
+      next: () => this.router.navigate(['/utilisateurs']),
+      error: () => (this.messageErreur = 'Identifiants incorrects'),
+    });
   }
 }
