@@ -1,0 +1,19 @@
+<h1>Reservation</h1>
+@if (reservation(); as reservation) {
+  <p>Réservation n°{{ reservation.id }} <a class="noStyle" href="/reservations/{{ reservation.id }}/modifier" routerlink="/" routerlinkactive="active">🖊️</a> <a class="noStyle" href="/reservations/{{ reservation.id }}/supprimer" routerlink="/" routerlinkactive="active">🗑️</a></p>
+  <p>Quantité réservée : {{ reservation.reservation }}</p>
+  <p>Date de début : {{ formatDate(reservation.date_debut) }}</p>
+  <p>Date de fin : {{ formatDate(reservation.date_fin) }}</p>
+  @if (utilisateur(); as utilisateur) {
+    <p>Utilisateur : {{ utilisateur.prenom }} {{ utilisateur.nom }} ({{ utilisateur.username }})</p>
+  }
+  @if (jeu(); as jeu) {
+    <p>{{ jeu.nom }}</p>
+    <p>{{ jeu.description }}</p>
+  }
+  @if (jeu(); as jeu) {
+    <app-map [jeux]="[jeu]" [zoom]="13" size="compact"></app-map>
+  }
+} @else {
+  <p>Reservation non trouvée</p>
+}

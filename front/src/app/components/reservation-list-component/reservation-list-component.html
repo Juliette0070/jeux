@@ -1,0 +1,10 @@
+<h1>Réservations</h1>
+<a class="noStyle" href="/reservations/creer" routerlink="/" routerlinkactive="active">Créer une nouvelle réservations ➕</a>
+<ul>
+    @for (reservation of reservations | async; track $index) {
+        <li><a href="/reservations/{{ reservation.id }}" routerlink="/" routerlinkactive="active">Jeu {{ reservation.jeux_id }}, utilisateur {{ reservation.utilisateur_id }}: {{ reservation.reservation }} ({{ reservation.date_debut }}-{{ reservation.date_fin }})</a> <a class="noStyle" href="/reservations/{{ reservation.id }}/modifier" routerlink="/" routerlinkactive="active">🖊️</a></li>
+    }
+    @empty {
+        <li>Aucune reservation</li>
+    }
+</ul>

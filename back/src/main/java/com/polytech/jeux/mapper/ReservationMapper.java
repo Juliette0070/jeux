@@ -22,6 +22,7 @@ public class ReservationMapper {
         reservation.setId(dto.id());
         reservation.setUtilisateur_id(dto.utilisateur_id());
         reservation.setJeux_id(dto.jeux_id());
+        reservation.setReservation(dto.reservation());
         reservation.setDate_debut(dto.date_debut());
         reservation.setDate_fin(dto.date_fin());
         return reservation;

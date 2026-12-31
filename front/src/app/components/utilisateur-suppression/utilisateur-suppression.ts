@@ -1,6 +1,6 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { UtilisateurService } from '../../services/utilisateur';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-utilisateur-suppression',
@@ -8,14 +8,15 @@ import { Router } from '@angular/router';
   templateUrl: './utilisateur-suppression.html',
   styleUrl: './utilisateur-suppression.css',
 })
-export class UtilisateurSuppression {
+export class UtilisateurSuppression implements OnInit {
   private utilisateursService = inject(UtilisateurService);
   private router = inject(Router);
-  // id donnée par le parent
-  @Input() id!: number;
+  private route = inject(ActivatedRoute);
 
-  deleteUtilisateur(id: number) {
+  ngOnInit(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
     if (!window.confirm('Voulez-vous vraiment supprimer cet utilisateur ?')) {
+      void this.router.navigate(['/utilisateurs']);
       return;
     }
 
@@ -25,6 +26,7 @@ export class UtilisateurSuppression {
       },
       error: (err) => {
         console.error(`Error deleting utilisateur with id ${id}:`, err);
+        void this.router.navigate(['/utilisateurs']);
       }
     });
   }
