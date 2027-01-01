@@ -1,10 +1,39 @@
 <h1>Réservations</h1>
 <a class="noStyle" href="/reservations/creer" routerlink="/" routerlinkactive="active">Créer une nouvelle réservations ➕</a>
-<ul>
-    @for (reservation of reservations | async; track $index) {
-        <li><a href="/reservations/{{ reservation.id }}" routerlink="/" routerlinkactive="active">Jeu {{ reservation.jeux_id }}, utilisateur {{ reservation.utilisateur_id }}: {{ reservation.reservation }} ({{ reservation.date_debut }}-{{ reservation.date_fin }})</a> <a class="noStyle" href="/reservations/{{ reservation.id }}/modifier" routerlink="/" routerlinkactive="active">🖊️</a></li>
-    }
-    @empty {
-        <li>Aucune reservation</li>
-    }
-</ul>
+<table mat-table [dataSource]="reservations">
+    <ng-container matColumnDef="details">
+        <th mat-header-cell *matHeaderCellDef>Détails</th>
+        <td mat-cell *matCellDef="let reservation"><a class="noStyle" href="/reservations/{{ reservation.id }}" routerlink="/" routerlinkactive="active">👁️</a></td>
+    </ng-container>
+    <ng-container matColumnDef="utilisateur_id">
+        <th mat-header-cell *matHeaderCellDef>Id utilisateur</th>
+        <td mat-cell *matCellDef="let reservation"><a class="noStyle" href="/utilisateurs/{{ reservation.utilisateur_id }}" routerlink="/" routerlinkactive="active">{{ reservation.utilisateur_id }}</a></td>
+    </ng-container>
+    <ng-container matColumnDef="jeux_id">
+        <th mat-header-cell *matHeaderCellDef>Id jeux</th>
+        <td mat-cell *matCellDef="let reservation"><a class="noStyle" href="/jeux/{{ reservation.jeux_id }}" routerlink="/" routerlinkactive="active">{{ reservation.jeux_id }}</a></td>
+    </ng-container>
+    <ng-container matColumnDef="reservation">
+        <th mat-header-cell *matHeaderCellDef>Reservation</th>
+        <td mat-cell *matCellDef="let reservation">{{ reservation.reservation }}</td>
+    </ng-container>
+    <ng-container matColumnDef="date_debut">
+        <th mat-header-cell *matHeaderCellDef>Date debut</th>
+        <td mat-cell *matCellDef="let reservation">{{ reservation.date_debut }}</td>
+    </ng-container>
+    <ng-container matColumnDef="date_fin">
+        <th mat-header-cell *matHeaderCellDef>Date fin</th>
+        <td mat-cell *matCellDef="let reservation">{{ reservation.date_fin }}</td>
+    </ng-container>
+    <ng-container matColumnDef="modifier">
+        <th mat-header-cell *matHeaderCellDef>Modifier</th>
+        <td mat-cell *matCellDef="let reservation"><a class="noStyle" href="/reservations/{{ reservation.id }}/modifier" routerlink="/" routerlinkactive="active">🖊️</a></td>
+    </ng-container>
+    <ng-container matColumnDef="supprimer">
+        <th mat-header-cell *matHeaderCellDef>Supprimer</th>
+        <td mat-cell *matCellDef="let reservation"><a class="noStyle" href="/reservations/{{ reservation.id }}/supprimer" routerlink="/" routerlinkactive="active">🗑️</a></td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columnsToDisplay"></tr>
+    <tr mat-row *matRowDef="let row; columns: columnsToDisplay;"></tr>
+</table>

@@ -1,10 +1,39 @@
 <h1>Jeux</h1>
 <a class="noStyle" href="/jeux/creer" routerlink="/" routerlinkactive="active">Créer un nouveau jeu ➕</a>
-<ul>
-    @for (jeu of jeux | async; track $index) {
-        <li><a href="/jeux/{{ jeu.id }}" routerlink="/" routerlinkactive="active">{{ jeu.nom }}</a> <a class="noStyle" href="/jeux/{{ jeu.id }}/modifier" routerlink="/" routerlinkactive="active">🖊️</a></li>
-    }
-    @empty {
-        <li>Aucun jeu</li>
-    }
-</ul>
+<table mat-table [dataSource]="jeux">
+    <ng-container matColumnDef="details">
+        <th mat-header-cell *matHeaderCellDef>Détails</th>
+        <td mat-cell *matCellDef="let jeu"><a class="noStyle" href="/jeux/{{ jeu.id }}" routerlink="/" routerlinkactive="active">👁️</a></td>
+    </ng-container>
+    <ng-container matColumnDef="nom">
+        <th mat-header-cell *matHeaderCellDef>Nom</th>
+        <td mat-cell *matCellDef="let jeu">{{ jeu.nom }}</td>
+    </ng-container>
+    <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef>Description</th>
+        <td mat-cell *matCellDef="let jeu">{{ jeu.description }}</td>
+    </ng-container>
+    <ng-container matColumnDef="quantite">
+        <th mat-header-cell *matHeaderCellDef>Quantite</th>
+        <td mat-cell *matCellDef="let jeu">{{ jeu.quantite }}</td>
+    </ng-container>
+    <ng-container matColumnDef="latitude">
+        <th mat-header-cell *matHeaderCellDef>Latitude</th>
+        <td mat-cell *matCellDef="let jeu">{{ jeu.coordonnees.latitude }}</td>
+    </ng-container>
+    <ng-container matColumnDef="longitude">
+        <th mat-header-cell *matHeaderCellDef>Longitude</th>
+        <td mat-cell *matCellDef="let jeu">{{ jeu.coordonnees.longitude }}</td>
+    </ng-container>
+    <ng-container matColumnDef="modifier">
+        <th mat-header-cell *matHeaderCellDef>Modifier</th>
+        <td mat-cell *matCellDef="let jeu"><a class="noStyle" href="/jeux/{{ jeu.id }}/modifier" routerlink="/" routerlinkactive="active">🖊️</a></td>
+    </ng-container>
+    <ng-container matColumnDef="supprimer">
+        <th mat-header-cell *matHeaderCellDef>Supprimer</th>
+        <td mat-cell *matCellDef="let jeu"><a class="noStyle" href="/jeux/{{ jeu.id }}/supprimer" routerlink="/" routerlinkactive="active">🗑️</a></td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columnsToDisplay"></tr>
+    <tr mat-row *matRowDef="let row; columns: columnsToDisplay;"></tr>
+</table>

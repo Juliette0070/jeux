@@ -11,7 +11,5 @@ import { MatTableModule } from '@angular/material/table';
 export class UtilisateurListComponent {
   private utilisateurService = inject(UtilisateurService);
   utilisateurs = this.utilisateurService.getAll();
-
   columnsToDisplay = ["details", "username", "nom", "prenom", "mail", "modifier", "supprimer"];
-  dataSource = this.utilisateurs;
 }
